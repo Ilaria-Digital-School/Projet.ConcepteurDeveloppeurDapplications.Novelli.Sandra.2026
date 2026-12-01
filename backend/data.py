@@ -9,6 +9,8 @@ RECIPE_CATEGORIES = [
     'Sweet & sour',
     'Sashimi and sushi',
     'Homemade hamburgers',
+    'Easy meal',
+    'Breakfast',
     'Cake',
     'Creamy dessert',
     'Fruit dessert',

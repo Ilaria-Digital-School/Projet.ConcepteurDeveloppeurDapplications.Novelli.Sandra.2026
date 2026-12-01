@@ -575,26 +575,11 @@ if (addButtons && deleteButtons) {
             parentDiv.appendChild(newRow);
 
             const dynamicRows = parentDiv.querySelectorAll(':scope > .dynamic-row');
-            console.log(dynamicRows.length);
 
             if (dynamicRows.length >= 1) {
                 let deleteButtons = parentDiv.querySelectorAll('.delete-btn');
                 deleteButtons.forEach(btn => btn.disabled = false);
             }
-
-            // let targetRow = addButton.parentElement;
-            // let parentDiv = targetRow.parentElement;
-            // let originalRow = row.cloneNode(true);
-            // if (Array.from(parentDiv.children).length < 3) {
-            //     row.parentElement.appendChild(originalRow);
-            // }
-            // else {
-            //     }
-
-            // console.log(divCatFields);
-            // let divCats = document.querySelectorAll('.categories');
-            // let divCatFields = divCats.querySelectorAll('input');
-            // totalNewRows = document.querySelectorAll('add.btn');
 
         }
 
@@ -609,7 +594,6 @@ if (addButtons && deleteButtons) {
             const parentDiv = targetRow.parentElement;
 
             const dynamicRows = parentDiv.querySelectorAll(':scope > .dynamic-row');
-            console.log(dynamicRows.length);
 
             if (dynamicRows.length > 1) {
                 parentDiv.removeChild(targetRow);
@@ -623,6 +607,13 @@ if (addButtons && deleteButtons) {
         deleteRow();
 
     }))
+
+
+    // WORK IN PROGRESS.
+    const categorieSelections = document.querySelector('.category-selection');
+    const categories = Array.from(categorieSelections).map(cat => cat.value).filter(category => category !== '');
+
+    document.querySelector('#TESTER').addEventListener('click', function() {console.log(categories)});
 
     // async function submitRecipe(newRecipe) {
 

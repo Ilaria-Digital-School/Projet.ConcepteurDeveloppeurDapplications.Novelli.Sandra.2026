@@ -26,10 +26,10 @@
     </div>
 
     <div class="info">
-        <label for="categories" class="form-label">Category</label>
+        <label for="categories" class="form-label" id="TESTER">Category</label>
         <div class="dynamic-row category-row">
             <span class="input-and-error">
-                <select class="form-control" id="categories" name="categories">
+                <select class="form-control category-selection" name="categories" required>
                     <option value="">Select a category...</option>
                     {% for c in recipe_categories %}
                     <option value="{{ c }}">{{ c }}</option>
@@ -37,7 +37,8 @@
                 </select>
             <p class="error" id="category-error" role="alert" aria-live="polite" hidden></p>
             </span>
-            <button type="button" class="dynamic-btn add-btn">➕</button><button type="button" class="dynamic-btn delete-btn">➖</button>
+            <button type="button" class="dynamic-btn add-btn" aria-label="Add another category">➕</button>
+            <button type="button" class="dynamic-btn delete-btn" aria-label="Remove catagory">➖</button>
         </div>
     </div>
 
@@ -75,11 +76,12 @@
                     <div class="ingredient-field" id="ingredient-field">
                         <label for="ingredient-name" class="small-label">Ingredient</label>
                         <input type="text" class="form-control" id="ingredient-name" name="ingredient-name" placeholder="vanilla nut milk...">
-                        <p class="error" id="ingredient-error" role="alert" aria-live="polite" hidden></p>
+                        <p class="error" id="ingredient-error" role="alert" aria-live="polite" hidden aria-describedby="recipe-name-error"></p>
                     </div>
                 </div>
 
-            <button type="button" class="dynamic-btn add-btn">➕</button><button type="button" class="dynamic-btn delete-btn">➖</button>
+            <button type="button" class="dynamic-btn add-btn" aria-label="Add another ingredient">➕</button>
+            <button type="button" class="dynamic-btn delete-btn" aria-label="Remove ingredient">➖</button>
         </div>
     </div>
 
@@ -90,7 +92,8 @@
                 <textarea id="steps" name="steps" placeholder="Type in your instruction..."></textarea>
                 <p class="error" id="step-error" role="alert" aria-live="polite" hidden></p>
             </span>
-            <button type="button" class="dynamic-btn add-btn">➕</button><button type="button" class="dynamic-btn delete-btn">➖</button>
+            <button type="button" class="dynamic-btn add-btn" aria-label="Add another instruction">➕</button>
+            <button type="button" class="dynamic-btn delete-btn" aria-label="Remove instruction">➖</button>
         </div>
     </div>
 

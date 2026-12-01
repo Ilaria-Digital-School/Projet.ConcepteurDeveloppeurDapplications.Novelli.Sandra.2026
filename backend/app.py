@@ -18,9 +18,9 @@ from datetime import timedelta
 
 app = Flask(
     __name__,
-    template_folder="../frontend/templates",
-    static_folder="../frontend/static",
-    static_url_path="/static",
+    template_folder='../frontend/templates',
+    static_folder='../frontend/static',
+    static_url_path='/static',
 )
 
 
@@ -599,7 +599,7 @@ def subscribe():
             connection.execute('PRAGMA foreign_keys = ON;')
             cursor = connection.cursor()
 
-            cursor.execute("""
+            cursor.execute('''
                 INSERT INTO user_account (
                     firstname,
                     lastname,
@@ -610,7 +610,7 @@ def subscribe():
                     role
                 )
                 VALUES (?, ?, ?, ?, ?, ?, ?)
-            """, (
+            ''', (
                 firstname,
                 lastname,
                 email,
@@ -650,6 +650,27 @@ def subscribe():
     except Exception as error:
         return jsonify(error=f'Subscription failed {error}'), 500
     
+    
+    
+@app.route('/user-account/<:id>')
+def user_account(id):
+    
+    user_id = session.get('user_id')
+    
+    if user_id is None:
+        return redirect('/login)')
+    
+    with sqlite3.connect('cookbook.db') as connection:
+        connection.row_factory = sqlite3.Row
+        connection.execute('PRAGMA foreign_keys = ON;')
+        cursor = connection.cursor()
+
+        cursor.execute('''
+            UPDATE user_account SET firstname = 'Unknown', lastname = 'user' WHERE user_id = ?
+            ''',
+            (user_id,),)
+        connection.commit()
+
     
     
     
