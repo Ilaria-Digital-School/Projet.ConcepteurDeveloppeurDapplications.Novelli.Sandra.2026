@@ -23,6 +23,9 @@ app = Flask(
     static_url_path='/static',
 )
 
+import secrets
+
+
 
 load_dotenv()
 secret_key = os.environ.get('FLASK_SECRET_KEY')
